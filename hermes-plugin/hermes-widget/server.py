@@ -451,7 +451,7 @@ class _Handler(BaseHTTPRequestHandler):
     # -- routing ------------------------------------------------------------
 
     def _classify(self, path: str) -> tuple[str, str | None] | None:
-        if path == "/v1/health":
+        if path in ("/v1/health", "/health"):
             return "health", None
         if path == "/v1/capabilities":
             return "capabilities", None

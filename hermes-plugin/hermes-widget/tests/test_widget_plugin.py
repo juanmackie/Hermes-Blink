@@ -93,10 +93,12 @@ class WidgetPluginEndToEnd(unittest.TestCase):
 
     # -- tests -------------------------------------------------------------
     def test_health_is_public(self):
-        status, body = self.request("GET", "/v1/health")
-        self.assertEqual(status, 200)
-        self.assertEqual(body["status"], "ok")
-        self.assertIn("widgets", body)
+        for path in ("/v1/health", "/health"):
+            with self.subTest(path=path):
+                status, body = self.request("GET", path)
+                self.assertEqual(status, 200)
+                self.assertEqual(body["status"], "ok")
+                self.assertIn("widgets", body)
 
     def test_unknown_route_is_404(self):
         status, body = self.request("GET", "/v1/nope")
@@ -200,7 +202,6 @@ class WidgetPluginEndToEnd(unittest.TestCase):
 
     def test_auth_boundaries(self):
         # Protected publication routes require authentication, even on loopback.
-        # Only /v1/health and /v1/pair are public; everything else needs a bearer.
         status, body = self.request("GET", "/v1/widgets")
         self.assertEqual(status, 401)
         self.assertEqual(body["error"], "unauthorized")

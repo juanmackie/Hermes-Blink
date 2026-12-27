@@ -33,7 +33,7 @@ All routes are rooted at the server URL. `<id>` means a URL-encoded widget id.
 
 | Method and path | Credential | Purpose |
 | --- | --- | --- |
-| `GET /v1/health` | None | Liveness and protocol/server version. |
+| `GET /v1/health`, `GET /health` | None | Liveness and protocol/server version. |
 | `GET /v1/capabilities` | Agent or device | Publication and client capabilities. |
 | `POST /v1/pairing-codes` | Agent | Mint a short-lived, single-use pairing code. |
 | `POST /v1/pair` | Pairing code | Exchange a code for a device id/token. |
